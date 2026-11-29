@@ -6,10 +6,15 @@ import streamlit as st
 
 from model import DEM, IND, REP, Params, simulate
 
-PARTY_COLOR = {DEM: "#2563eb", IND: "#7c3aed", REP: "#dc2626"}
+PARTY_COLOR = {DEM: "#4C6A9C", IND: "#A2559C", REP: "#E56E5A"}
 PARTY_LABEL = {DEM: "Democrat", IND: "Independent", REP: "Republican"}
 
 st.set_page_config(page_title="Playground", layout="centered", page_icon="⚖️")
+
+
+@st.cache_data(show_spinner=False)
+def run_simulation(p: Params):
+    return simulate(p)
 
 # The population mix (parties + elites) always sums to 1. Move one share and the
 # rest rebalance proportionally so the total stays at 100%.
@@ -105,7 +110,7 @@ with st.expander("More settings (population mix, elites, run length)"):
     st.caption("Time steps: how long the conversations run. Seed: change it for a "
                "different random run of the same settings.")
 
-run = st.button("Run", type="primary", use_container_width=True)
+run = st.button("Run", type="primary", width="stretch")
 
 st.divider()
 
@@ -123,7 +128,7 @@ else:
     )
 
     with st.spinner("Running..."):
-        result = simulate(params)
+        result = run_simulation(params)
 
     sigma_initial = float(result.polarization[0])
     sigma_final = float(result.polarization[-1])
@@ -158,7 +163,7 @@ else:
     # --- Opinion distribution: start vs end ---
     st.subheader("Where everyone ended up")
     st.caption("Faded bars are the starting opinions; solid bars are where people "
-               "landed. Blue Democrat, violet Independent, red Republican.")
+               "landed. Blue Democrat, purple Independent, coral Republican.")
     fig_dist = go.Figure()
     for party in [DEM, IND, REP]:
         mask = result.parties == party
@@ -179,7 +184,7 @@ else:
         xaxis_title="Opinion (0 = left, 1 = right)", yaxis_title="People",
         legend=dict(orientation="h", y=-0.25), margin=dict(t=10),
     )
-    st.plotly_chart(fig_dist, use_container_width=True)
+    st.plotly_chart(fig_dist, width="stretch")
 
     # --- Polarization over time ---
     st.subheader("How the divide grew")
@@ -188,10 +193,10 @@ else:
     fig_sigma = go.Figure()
     fig_sigma.add_trace(go.Scatter(
         x=np.arange(len(result.polarization)), y=result.polarization,
-        mode="lines", line=dict(color="#0f766e", width=3),
+        mode="lines", line=dict(color="#4C6A9C", width=3),
     ))
     fig_sigma.update_layout(
         height=300, xaxis_title="Time step", yaxis_title="Polarization (σ)",
         yaxis=dict(range=[0, 0.6]), margin=dict(t=10),
     )
-    st.plotly_chart(fig_sigma, use_container_width=True)
+    st.plotly_chart(fig_sigma, width="stretch")

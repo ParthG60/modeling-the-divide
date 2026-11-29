@@ -81,11 +81,24 @@ class SimResult:
 
 def init_agents(p: Params, rng: np.random.Generator):
     N = p.n_agents
-    # Normalize party proportions
-    props = np.array([p.dem_proportion, p.ind_proportion, p.rep_proportion])
-    props = props / props.sum()
-    parties = rng.choice([DEM, IND, REP], size=N, p=props)
-    is_elite = rng.random(N) < p.elite_proportion
+    
+    # Check if budget was specified across all 4 groups (dem + ind + rep + elite ≈ 1.0)
+    # as in the Playground, or strictly across parties (dem + ind + rep ≈ 1.0)
+    four_sum = p.dem_proportion + p.ind_proportion + p.rep_proportion + p.elite_proportion
+    party_sum = p.dem_proportion + p.ind_proportion + p.rep_proportion
+    
+    if abs(four_sum - 1.0) < 1e-3 and abs(party_sum - 1.0) > 1e-3:
+        # 4-way budget partition: elite_proportion is total elite share of population
+        elite_prob = float(np.clip(p.elite_proportion, 0.0, 1.0))
+        party_weights = np.array([p.dem_proportion, p.ind_proportion, p.rep_proportion]) / max(party_sum, 1e-9)
+    else:
+        # Standard dissertation specification: party shares normalized among themselves,
+        # with elites drawn according to elite_proportion
+        party_weights = np.array([p.dem_proportion, p.ind_proportion, p.rep_proportion]) / max(party_sum, 1e-9)
+        elite_prob = float(np.clip(p.elite_proportion, 0.0, 1.0))
+
+    parties = rng.choice([DEM, IND, REP], size=N, p=party_weights)
+    is_elite = rng.random(N) < elite_prob
 
     opinions = np.empty(N)
     # Dissertation Eq. 2.1

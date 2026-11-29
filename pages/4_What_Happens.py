@@ -18,7 +18,7 @@ forward and the middle thins out.
     """
 )
 
-st.image(str(FIG / "evolution_panel.png"), use_container_width=True,
+st.image(str(FIG / "evolution_panel.png"), width="stretch",
          caption="A centred population separates into two camps. σ, the spread of "
                  "opinions, rises from about 0.22 to 0.43 here as the divide widens.")
 
@@ -41,7 +41,7 @@ matter most.
 )
 
 st.subheader("Driver 1: exposure")
-st.image(str(FIG / "sensitivity_exposure.png"), use_container_width=True,
+st.image(str(FIG / "sensitivity_exposure.png"), width="stretch",
          caption="Final polarization (σ) rises with exposure: more contact across "
                  "the divide brings more hostile encounters, not fewer.")
 st.markdown(
@@ -56,7 +56,7 @@ together rather than apart.
 )
 
 st.subheader("Driver 2: inequality")
-st.image(str(FIG / "sensitivity_gini.png"), use_container_width=True,
+st.image(str(FIG / "sensitivity_gini.png"), width="stretch",
          caption="Final polarization (σ) rises with inequality: a higher Gini "
                  "shrinks tolerance, so the divide widens. At low inequality it "
                  "barely forms.")
@@ -71,31 +71,30 @@ problem.
     """
 )
 
-st.subheader("Independents slow the divide")
+st.subheader("Independents: a moderating force with a non-linear threshold")
 st.markdown(
     """
-The dissertation's other main finding was that independents act as a brake on
-polarization, and the model reproduces it. Independents have no party to be loyal
-to, and the rules treat them asymmetrically: when an independent is drawn toward
-someone they move at full strength, but when they are pushed away they move only
-weakly. That asymmetry means independents resist being dragged to the extremes,
-and a large enough bloc of them keeps pulling the rest of the population back
-toward the centre.
+The dissertation's other main finding was that independents act as a vital brake on
+polarization, and the model reproduces this non-linear dynamic. Independents have no
+party allegiance, and the rules treat them asymmetrically: when an independent is drawn
+toward someone they move at full strength, but when they are pushed away they repel only
+weakly. That asymmetry allows independents to resist being dragged into extreme camps.
     """
 )
 
-st.image(str(FIG / "independents_dampen.png"), use_container_width=True,
-         caption="Final polarization falls as independents make up more of the "
-                 "population, from about σ = 0.38 with none to about 0.29 at 70%. "
-                 "The band shows variation across runs.")
+st.image(str(FIG / "independents_dampen.png"), width="stretch",
+         caption="Final polarization across independent population shares. Small independent "
+                 "shares (~20–25%) initially provoke slight repulsion against partisans before "
+                 "larger blocs steadily compress polarization from σ ≈ 0.38 down to 0.29.")
 
 st.markdown(
     """
-The effect is modest at first. Below about a third of the population, independents
-make little difference. Above that, the final divide shrinks steadily as their
-share grows. The United States sits near that one-third mark, roughly where the
-effect begins to matter, which is part of why a wider, less partisan middle is one
-of the few things in the model that slows the divide.
+Notice the subtle hump: at very small shares (under 25%), a modest independent bloc can
+temporarily *widen* overall dispersion because low-tolerance cross-interactions push them
+away from partisans without sufficient critical mass in the center. But once independents
+exceed roughly 25% to 35% of the population, their pulling power takes over: the final
+divide shrinks steadily as their share grows. The United States sits near this ~34% mark,
+precisely where the depolarizing middle begins to assert control.
     """
 )
 

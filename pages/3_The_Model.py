@@ -23,9 +23,9 @@ account) or one of the **masses**. That is all there is to an agent.
     """
 )
 
-st.image(str(FIG / "initial_distribution.png"), use_container_width=True,
+st.image(str(FIG / "initial_distribution.png"), width="stretch",
          caption="The starting population at t = 0. Blue Democrats lean left, "
-                 "red Republicans lean right, violet Independents sit in the middle.")
+                 "coral Republicans lean right, purple Independents sit in the middle.")
 
 st.subheader("Why it starts already leaning")
 st.markdown(
